@@ -1,16 +1,13 @@
-# NozzleCalc User Manual and Geometry Theory
+# NozzleCalc: User Manual and Geometry Theory
+
 **Application of an Adapted Rao Nozzle Design Method for Experimental Sounding Rocket Motors/Engines**
-**Kosmos Rocketry - Propulsion Sector**
 
-*Author: [José Roberto dos Santos Carmo](www.linkedin.com/in/joserobertocarmo/)*
+## Kosmos Rocketry - Propulsion Sector
 
-
-# NozzleCalc Theory Manual
-
-**Application of the Rao Nozzle Design Method**
-
-
+### **Author:** [José Roberto dos Santos Carmo](https://www.linkedin.com/in/joserobertocarmo/)
 ---
+# NozzleCalc's User Manual
+
 
 ## 1. Introduction
 
