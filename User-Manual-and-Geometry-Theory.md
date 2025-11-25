@@ -7,7 +7,9 @@
 ### **Author:** [José Roberto dos Santos Carmo](https://www.linkedin.com/in/joserobertocarmo/)
 ---
 # NozzleCalc's User Manual
+`in development`
 
+# NozzleCalc's Geometry Theory
 
 ## 1. Introduction
 
