@@ -238,6 +238,100 @@ The retrieval and processing of these wall angles are managed through the coordi
 
 With $\theta_n$ and $\theta_e$ successfully computed, the system acquires the necessary directional vectors to determine the **Control Point (Q)** via the linear intersection method described in **Section 2.3.5**, assuming the coordinates of **Points N and E** have already been established.
 
+**`2.3.7. Analytical Determination of Coordinates (N, E, Q)`**
+
+With the initial geometric constraints established, the next phase involves the analytical determination of the coordinates for the three critical control points that define the parabolic spline: the **Inflection Point (N)**, the **Exit Point (E)**, and the **Control Point (Q)**.
+
+**`2.3.7.1. Coordinates of Point N (Inflection)`**
+
+The inflection point **N** marks the transition between the circular throat divergence and the parabolic expansion bell. Geometrically, this point is located at the termination of the divergence arc.
+
+While the standard Rao method typically employs a fixed divergence radius of $0.382 \cdot R_t$, NozzleCalc introduces a parametric variable known as the **Throat Rounding Factor (TRF)**. This scalar parameter allows the engineer to modify the throat geometry to accommodate specific heat flux constraints or manufacturing limitations.
+
+Accordingly, the effective divergence radius ($R_{TRF}$) is defined as:
+
+$$
+Eq. 07:ㅤㅤㅤㅤ
+R_{TRF} = TRF \cdot 0.382 \cdot R_t
+$$
+
+By positioning the center of this curvature on the vertical axis at a distance $R_{TRF}$ above the throat plane (**Point T**), the coordinates of Point **N** are derived trigonometrically from the initial parabola angle $\theta_n$:
+
+$$
+Eq. 08:ㅤㅤㅤㅤ
+N_x = R_{TRF} \cdot \sin(\theta_n)
+$$
+
+$$
+Eq. 09:ㅤㅤㅤㅤ
+N_y = R_t + R_{TRF} \cdot \left(1 - \cos(\theta_n)\right)
+$$
+
+**`2.3.7.2. Coordinates of Point E (Exit)`**
+
+The determination of the exit point **E** is straightforward. With the coordinate system origin aligned with the throat plane ($x = 0$), the longitudinal position of **E** corresponds directly to the total bell length ($L_{bell}$), while its vertical position corresponds to the nozzle exit radius ($R_e$), as calculated in previous steps:
+
+$$
+Eq. 10:ㅤㅤㅤㅤ
+E_x = L_{bell}
+$$
+
+$$
+Eq. 11:ㅤㅤㅤㅤ
+E_y = R_e
+$$
+
+**`2.3.7.3. Coordinates of Point Q (Control Point)`**
+
+The control point **Q** is analytically defined as the precise intersection of two tangent vectors:
+
+- The forward projection vector $\vec{NQ}$ originating from the inflection point **N**
+- The backward projection vector $\vec{QE}$ originating from the exit point **E**
+
+These vectors are represented by the following linear equations:
+
+$$
+Eq. 12:ㅤㅤㅤㅤ
+\vec{NQ} \Rightarrow y = m_1 \cdot x + C_1
+$$
+
+$$
+Eq. 13:ㅤㅤㅤㅤ
+\vec{QE} \Rightarrow y = m_2 \cdot x + C_2
+$$
+
+where the slopes ($m$) and intercepts ($C$) are derived from the wall angles:
+
+$$
+Eq. 14:ㅤㅤㅤㅤ
+m_1 = \tan(\theta_n), \qquad m_2 = \tan(\theta_e)
+$$
+
+$$
+Eq. 15:ㅤㅤㅤㅤ
+C_1 = N_y - m_1 \cdot N_x
+$$
+
+$$
+Eq. 16:ㅤㅤㅤㅤ
+C_2 = E_y - m_2 \cdot E_x
+$$
+
+Solving this linear system yields the analytical coordinates of the control point **Q**:
+
+$$
+Eq. 17:ㅤㅤㅤㅤ
+Q_x = \frac{C_2 - C_1}{m_1 - m_2}
+$$
+
+$$
+Eq. 18:ㅤㅤㅤㅤ
+Q_y = \frac{m_1 \cdot C_2 - m_2 \cdot C_1}{m_1 - m_2}
+$$
+
+These analytical procedures are encapsulated within the NozzleCalc backend function `calculaPontos`. Once the coordinates of points **N**, **E**, and **Q** are resolved, the nozzle geometry becomes fully constrained and ready for spline generation.
+
+
 
 ### Theory - Method of Characteristics Solver (MOC)
 
