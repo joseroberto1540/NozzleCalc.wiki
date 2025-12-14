@@ -4,10 +4,40 @@
 
 ## Summary
 
+- [How to Compute the Nozzle Geometry with NozzleCalc](escreva)
+  - [How to NozzleCalc with Adapted Rao Method Solver (Rao)](escreva)
+  - [How to NozzleCalc with Method of Characteristics Solver (MOC)]
 - [The Theory Behind the Solvers](#the-theory-behind-the-solvers)
-  - [Theory – Adapted Rao Method Solver (Rao)](#theory--adapted-rao-method-solver-rao)
-  - [Theory - Method of Characteristics Solver (MOC)](#theory--method-of-characteristics-solver-moc)
+  - [Theory - Adapted Rao Method Solver (Rao)](#theory---adapted-rao-method-solver-rao)
+  - [Theory - Method of Characteristics Solver (MOC)](#theory---method-of-characteristics-solver-moc)
 
+***
+
+## How to Compute the Nozzle Geometry with NozzleCalc
+
+To generate a rocket nozzle profile, NozzleCalc provides two distinct computational approaches. The user must select the specific solver that best fits their design phase and fidelity requirements: the Adapted Rao Method Solver (Rao) or the Method of Characteristics Solver (MOC).
+
+Below is a brief technical overview of each solver to assist in your selection:
+
+**`1. Adapted Rao Method Solver (Rao)`**
+* **Type:** Analytical & Empirical Approximation.
+* **Best For:** Preliminary Design and Fast Prototyping.
+* **Methodology:** This solver implements G.V.R. Rao’s classic approximation technique. Instead of solving the full flow field, it utilizes a geometric approach to fit a parabolic curve between the throat and the exit. This curve is mathematically defined to optimize the turning angle of the exhaust gases for a fixed nozzle length.
+* **Assumptions:** The method assumes steady, isentropic, and axisymmetric flow. It relies on empirically derived optimal entrance and exit angles ($\theta_i$ and $\theta_e$) to maximize thrust efficiency while constraining the nozzle's physical envelope.
+* **Result:** A smooth, continuous parabolic wall contour that balances divergence losses against weight and length constraints.
+
+**`2. Method of Characteristics Solver (MOC)`**
+* **Type:** Numerical Simulation.
+* **Best For:** High-Fidelity Analysis and Gas Dynamic Verification.
+* **Methodology:** This solver performs a detailed numerical solution of the hyperbolic partial differential equations governing supersonic flow. It generates a computational grid of "characteristic lines" (Mach lines) propagating from the sonic line at the throat, calculating flow properties (Mach number, pressure, flow angle) at each intersection point.
+* **Assumptions:** The flow is modeled as steady, inviscid, irrotational, and adiabatic. Unlike the Rao method, which approximates the wall shape, the MOC constructs the wall geometry point-by-point based strictly on the gas dynamic expansion laws required to cancel expansion waves (Reflexion Principle).
+* **Result:** A theoretically "perfect" expansion contour for an inviscid fluid, providing the exact coordinates required for shock-free flow within the nozzle core.
+
+### How to NozzleCalc with Adapted Rao Method Solver (Rao)
+
+### How to NozzleCalc with Method of Characteristics Solver (MOC)
+
+To be Implemented.
 
 ***
 
