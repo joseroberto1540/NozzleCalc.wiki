@@ -4,9 +4,9 @@
 
 ## Summary
 
-- [How to Compute the Nozzle Geometry with NozzleCalc](escreva)
-  - [How to NozzleCalc with Adapted Rao Method Solver (Rao)](escreva)
-  - [How to NozzleCalc with Method of Characteristics Solver (MOC)]
+- [How to Compute the Nozzle Geometry with NozzleCalc](#how-to-compute-the-nozzle-geometry-with-nozzlecalc)
+  - [How to NozzleCalc with Adapted Rao Method Solver (Rao)](#how-to-nozzlecalc-with-adapted-rao-method-solver-rao)
+  - [How to NozzleCalc with Method of Characteristics Solver (MOC)](#how-to-nozzlecalc-with-method-of-characteristics-solver-moc)
 - [The Theory Behind the Solvers](#the-theory-behind-the-solvers)
   - [Theory - Adapted Rao Method Solver (Rao)](#theory---adapted-rao-method-solver-rao)
   - [Theory - Method of Characteristics Solver (MOC)](#theory---method-of-characteristics-solver-moc)
@@ -37,7 +37,7 @@ Below is a brief technical overview of each solver to assist in your selection:
 
 ### How to NozzleCalc with Method of Characteristics Solver (MOC)
 
-To be Implemented.
+To be implemented.
 
 ***
 
@@ -70,7 +70,6 @@ The primary objective is to calculate $\epsilon$ to define the nozzle's Exit Rad
 <p align="center">
   <img src="https://github.com/user-attachments/assets/d442f594-46e7-4bdb-89c2-fe18f77d7d61" width="50%">
   <br>
-  <em>Fig. 01 – The observable expansion rate in a conical nozzle.</em>
 </p>
 
 However, for the preliminary design phase based on pressure parameters, the expansion ratio is governed by the following isentropic relation:
@@ -88,17 +87,157 @@ $$
 
 **`2.2.2. Exit Radius (R_e)`**
 
-Having calculated the expansion ratio ($\epsilon$) in the previous step, we can now determine the nozzle's Exit Radius ($R_e$). This critical dimension is derived directly from the definition of the area ratio relating the exit cross-section to the throat.Starting with the fundamental area ratio equation:$$\epsilon = \frac{A_e}{A_t}$$Rearranging the terms to solve for the Exit Area ($A_e$):
+Having calculated the expansion ratio ($\epsilon$) in the previous step, we can now determine the nozzle's Exit Radius ($R_e$). This critical dimension is derived directly from the definition of the area ratio relating the exit cross-section to the throat. Starting with the fundamental area ratio equation:
 
-$$A_e = \epsilon \cdot A_t$$
+$$
+Eq. 02:ㅤㅤㅤㅤ
+\epsilon = \frac{A_e}{A_t}
+$$
+
+Rearranging the terms to solve for the Exit Area ($A_e$):
+
+$$
+Eq. 03:ㅤㅤㅤㅤ
+A_e = \epsilon \cdot A_t
+$$
 
 By substituting the formula for the area of a circle ($A = \pi R^2$) for both the throat and exit sections, we obtain:
 
-$$\pi \cdot R_e^2 = \epsilon \cdot \pi \cdot R_t^2$$
+$$
+Eq. 04:ㅤㅤㅤㅤ
+\pi \cdot R_e^2 = \epsilon \cdot \pi \cdot R_t^2
+$$
 
 Finally, by isolating $R_e$, we arrive at the defining equation for the exit radius:
 
-$$R_e = \sqrt{\epsilon \cdot R_t^2}$$
+$$
+Eq. 05:ㅤㅤㅤㅤ
+R_e = \sqrt{\epsilon \cdot R_t^2}
+$$
+
+**`2.2.3. Bell Nozzle Lenght (L_Bell)`**
+
+With the expansion ratio ($\epsilon$) established for the baseline conical profile, we can now compute the optimized length of the parabolic bell nozzle ($L_{bell}$). 
+
+This calculation maintains the same expansion ratio ($\epsilon$) derived in the previous step but applies the length fraction coefficient ($len$) to reduce the nozzle's physical envelope. By scaling the theoretical length of the equivalent conical nozzle by this percentage factor, the final bell length is determined using the following geometric relationship:
+
+$$
+Eq. 06:ㅤㅤㅤㅤ
+L_{bell} = 
+\frac{len \cdot (\sqrt{\epsilon} - 1) \cdot R_t}{\tan(\theta)}
+$$
+
+> Geometric derivation based on the length of an equivalent conical nozzle, calculated as $\Delta_{Radius} / \tan(\theta)$ and scaled by the fractional factor len. The term $(\sqrt{\epsilon} - 1) \cdot R_t$ represents the radial expansion ($R_{exit} - R_{throat}$) derived from the area ratio $\epsilon$.
+
+**`2.3. Obtaining the parabolic contour`**
+
+**`2.3.1. The Context`**
+
+With the fundamental Bell nozzle boundary conditions established ($R_t$, $R_e$, $L_{Bell}$), the design process shifts to defining the specific geometry of the wall contour. In modern CAD applications, this contour is typically represented as a continuous spline governed by a control point—specifically, a *Quadratic Bézier Curve*. The primary engineering challenge, and the driving motivation behind NozzleCalc’s development, lies in the precise algorithmic definition of these control parameters.
+
+<p align="center">
+  <img width="284" height="266" alt="image" src="https://github.com/user-attachments/assets/12f94fd8-3ba3-4c34-b1b4-599bd7cf4fd0" />
+  <br>
+</p>
+
+Historically, G.V.R. Rao developed his methodology empirically. By experimentally testing various nozzle geometries and analyzing flow structures, he derived a set of look-up tables correlating the optimal parabolic entrance angle ($\theta_n$) and exit angle ($\theta_e$) with specific expansion ratios. Translating these static, tabular datasets from the 1950s into a continuous analytical function represents a significant hurdle for software development. To resolve this, the NozzleCalc algorithm employs high-order interpolation techniques to dynamically determine these geometric coefficients based on the analytical parameters calculated in previous steps.
+
+The Bell nozzle contour is geometrically defined by three critical coordinates:
+
+- **Point N (Inflection Point):** The starting point of the parabola, located at the nozzle throat inflection.
+- **Point E (Exit Point):** The end point of the parabola, located at the nozzle exit plane.
+- **Point Q (Control Point):** The intermediate control point governing the curvature of the contour.
+
+<p align="center">
+  <img width="238" height="195" alt="image" src="https://github.com/user-attachments/assets/f6cf522e-2e44-430e-adf5-c5a510cbd8e9" />
+  <br>
+</p>
+
+Mathematically, a quadratic Bézier curve connects the start point ($N$) to the end point ($E$) via a smooth trajectory. The curvature and tangent properties of the spline are governed by the control point ($Q$), which exerts a “gravitational” pull on the curve. This ensures that the contour maintains the correct tangency at both the entrance and exit without passing directly through $Q$ itself, resulting in a smooth, continuous gas dynamics surface.
+
+It is important to note that in Rao’s era, nozzle contours were not defined using CAD-friendly Bézier control points. Instead, the optimal geometry was originally derived through a *Method of Characteristics (MOC)* kernel construction, as illustrated in the diagram below. This graphical technique involves plotting a mesh of intersecting *characteristic lines* (representing Mach waves) propagating from the sonic line at the throat.
+
+<p align="center">
+  <img width="321" height="201" alt="image" src="https://github.com/user-attachments/assets/4910458e-fd56-4dba-bf47-a5656d61d701" />
+  <br>
+</p>
+
+The wall contour (labeled **“Nozzle A Wall Contour”**) is determined iteratively by tracing the boundary required to cancel these expansion waves, thereby forming a *kernel* of flow. Rao’s parabolic method can thus be interpreted as a simplified geometric approximation of this complex characteristic net, developed to ease manufacturing constraints while retaining the majority of the thrust optimization benefits.
+
+
+**`2.3.2. Geometric Definitions and Coordinate System Setup`**
+
+Before proceeding with the profile calculation algorithms, it is strictly necessary to define the coordinate system and the geometric constraints of the critical sections. The fundamental reference parameter for the entire design is the **Throat Radius** ($R_t$).
+
+<p align="center">
+  <img width="500" height="298" alt="image" src="https://github.com/user-attachments/assets/119de3f5-fba3-4626-916e-e882311b31dc" />
+  <br>
+</p>
+
+In the NozzleCalc coordinate system, the throat is aligned with the vertical axis. The geometric throat, denoted as **Point T**, is defined at the coordinates:
+
+$$
+T = (0, R_t)
+$$
+
+**`2.3.3. The Throat Region`**
+
+The throat geometry is critical, as it must enable the transition from subsonic to supersonic flow without inducing boundary layer separation or shock formation. To achieve this, the throat region is constructed using two circular arcs that are tangent at **Point T**.
+
+- **Convergence Section (Upstream):**  
+  To ensure smooth flow acceleration into the throat, the upstream contour is defined by a radius of curvature of $1.5 \cdot R_t$. The center of this arc lies on the vertical axis at a distance of $1.5 \cdot R_t$ above Point T. The arc is generated through a clockwise rotation governed by the entrance angle $\phi$.
+
+- **Divergence Section (Downstream):**  
+  Immediately downstream of the throat, the initial expansion is defined by a tighter radius of curvature of $0.382 \cdot R_t$, commonly referred to as the standard Rao divergence radius. The center of this arc is positioned $0.382 \cdot R_t$ above Point T. This arc is generated via a counter-clockwise rotation until it reaches the inflection angle $\theta_n$. The termination of this arc defines **Point N**, the inflection point of the nozzle contour.
+
+**`2.3.4. The Parabolic Section (Spline)`**
+
+The bell nozzle contour is modeled as a **Quadratic Bézier Spline** defined by three key geometric coordinates:
+
+- **Point N:** Start point of the spline (inflection point).
+- **Point E:** End point of the spline (exit plane).
+- **Point Q:** Control point governing the curvature of the spline.
+
+Geometrically, the location of the control point **Q** is determined by the intersection of the tangent vectors projected from the spline’s extremities:
+
+- **Line 1:** Originates at Point N and projects forward at the initial parabola angle $\theta_n$.
+- **Line 2:** Originates at Point E and projects backward at the exit angle $\theta_e$.
+
+These two lines intersect precisely at **Point Q**, ensuring that the Bézier spline maintains exact tangency and geometric continuity with the throat region at Point N and with the exit plane at Point E. This construction guarantees a smooth, aerodynamically continuous bell contour.
+
+<p align="center">
+  <img width="517" height="251" alt="image" src="https://github.com/user-attachments/assets/874470b5-4743-4dfe-84e9-372a24bba1ad" />
+  <br>
+</p>
+
+**`2.3.5. Parametric Determination of Wall Angles (θ_N, θ_e)`**
+
+To initiate the geometric contour definition, the algorithm must first determine the initial parabola angle ($\theta_n$) and the exit angle ($\theta_e$). Historically, these parameters are derived directly from G.V.R. Rao’s empirical datasets. Since deriving an exact, continuous analytical function for these curves is mathematically impractical, NozzleCalc employs a numerical interpolation strategy to resolve these values.
+
+The graph below presents a visual reconstruction of Rao’s tabular data, illustrating the non-linear relationship between the wall angles and the nozzle expansion ratio ($\epsilon$) across various nozzle length percentages. For expansion ratios exceeding $\epsilon = 50$, the corresponding angular values are obtained through controlled extrapolation.
+
+<p align="center">
+  <img width="438" height="310" alt="image" src="https://github.com/user-attachments/assets/7d771c62-945f-4d24-aef7-c7e4568cc747" />
+  <br>
+</p>
+
+**`2.3.6. Implementation in NozzleCalc`**
+
+To digitize Rao’s methodology, the standard angular tables were converted into a **7 × 8 discretized matrix** within the NozzleCalc codebase. This structural transformation enables the use of Python-based interpolation algorithms to accurately compute intermediate values of $\theta_n$ and $\theta_e$ for any specified expansion ratio ($\epsilon$).
+
+The retrieval and processing of these wall angles are managed through the coordinated execution of five backend functions:
+
+- `findwallangles`
+- `interpolate`
+- `findnearest`
+- `tanThetas`
+- `trigTethaR`
+
+> **Note:**  
+> The internal logic and detailed mathematical derivations of these helper functions are treated as a *black-box solver* and are therefore outside the scope of this documentation.
+
+With $\theta_n$ and $\theta_e$ successfully computed, the system acquires the necessary directional vectors to determine the **Control Point (Q)** via the linear intersection method described in **Section 2.3.5**, assuming the coordinates of **Points N and E** have already been established.
+
 
 ### Theory - Method of Characteristics Solver (MOC)
 
