@@ -10,6 +10,9 @@
 - [The Theory Behind the Solvers](#the-theory-behind-the-solvers)
   - [Theory - Adapted Rao Method Solver (Rao)](#theory---adapted-rao-method-solver-rao)
   - [Theory - Method of Characteristics Solver (MOC)](#theory---method-of-characteristics-solver-moc)
+- [Post-Computation Analyses](#post-computation-analyses)
+  - [Sensitivity Analysis](#)
+  - [Flow Separation Analysis (Schmucker Criterion)](#)
 
 ***
 
