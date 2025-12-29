@@ -529,7 +529,7 @@ $$
 ### Flow Separation Analysis (Schmucker Criterion)
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/819971f5-404b-46f6-83a2-bfbfb3e7f2aa" width="75%">
+  <img src="https://github.com/user-attachments/assets/9bae6b8c-1f96-4fc8-8a2a-81062352292c" width="75%">
   <br>
 </p>
 
@@ -596,7 +596,7 @@ This generates a *critical pressure curve* (the red dashed line) specific to you
 To find the separation point, the algorithm performs a numerical intersection search. It iterates through the pressure arrays scanning for the condition where the internal energy of the flow is no longer sufficient to maintain wall attachment:
 
 $$
-\text{Eq. 20:}\qquad
+\text{Eq. 21:}\qquad
 P_{wall}[i] \le P_{limit}[i]
 $$
 
