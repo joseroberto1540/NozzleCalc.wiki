@@ -35,7 +35,7 @@ Below is a brief technical overview of each solver to assist in your selection:
 
 ### How to NozzleCalc with Adapted Rao Method Solver (Rao)
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/b557e9f2-a9fd-421f-842f-5ee3f82961ae" width="100%">
+  <img src="https://github.com/user-attachments/assets/0b305da1-5268-4b93-a860-103db88ac6dc" width="100%">
   <br>
 </p>
 
@@ -55,7 +55,27 @@ Below is a brief technical overview of each solver to assist in your selection:
 
 8. **Throat Rounding Factor:** This is a rounding factor used to alter the arc immediately downstream of the nozzle throat. It is observed that values close to 2.0 are recommended, as low values or those approaching 1.0 tend to generate abrupt geometric changes for the fluid, which can result in flow displacement.
 
-**Post-Computation Analysis:** The software performs a rapid check for discontinuities and fluid detachment using the Schmucker criterion immediately after geometry generation. However, to obtain a truly reliable analysis of flow separation and performance verification, a dedicated CFD simulation is strongly recommended.
+Now, simply hit the compute button, and your geometry will be generated immediately!
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/a41460fe-a80d-4e76-b39f-32cefab78091" width="100%">
+  <br>
+</p>
+
+Below the graph, you will observe three preliminary status indicators regarding your geometry:
+
+Calculation Convergence: This indicates whether your geometry has followed the expected standards. If this fails, it is recommended to verify the inputs related to the Divergent Angle and Equivalent Length. Attention: a failure here does not correspond to a software calculation error, but rather a mathematical deviation from the solver theory used; therefore, it is advisable to review and adjust your inputs.
+
+Flow Separation Analysis: If this indicator fails, it is recommended to increase the Throat Rounding Factor (TRF). Further explanations will be provided [here].
+
+Efficiency: This provides a preliminary analytical estimate of the obtained nozzle efficiency.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/c73137c2-8a63-43c6-9371-e9b07f1c94d7" width="100%">
+  <br>
+</p>
+
+Note that each of these three returns is calculated independently. Thus, a geometry is considered good (in a preliminary sense) when it achieves a green (positive) visual return on all three factors.
 
 ### How to NozzleCalc with Method of Characteristics Solver (MOC)
 
