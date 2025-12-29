@@ -73,8 +73,7 @@ Efficiency: This provides a preliminary analytical estimate of the obtained nozz
 Note that each of these three returns is calculated independently. Thus, a geometry is considered good (in a preliminary sense) when it achieves a green (positive) visual return on all three factors.
 
 <p align="center">
-  <img src="
-<img width="492" height="250" alt="image" src="https://github.com/user-attachments/assets/bc203305-e938-482a-b267-960590da60aa" />" width="75%">
+  <img src="https://github.com/user-attachments/assets/bc203305-e938-482a-b267-960590da60aa" />" width="75%">
   <br>
 </p>
 
