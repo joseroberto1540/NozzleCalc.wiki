@@ -456,6 +456,8 @@ To be implemented.
   <br>
 </p>
 
+> Note: This feature is intended for preliminary design sizing. Since it relies on ideal gas approximations, it may not perfectly reflect real-world physical behavior (e.g., flow separation). For definitive efficiency data, validation via CFD simulation is required. Nevertheless, for standard and well-defined geometries, this analysis offers a high-fidelity approximation.
+
 **`1. Overview`**
 
 The **Sensitivity Analysis** tab is a powerful optimization tool designed to help you balance nozzle physical dimensions against performance. In rocketry, a longer nozzle typically yields higher efficiency by directing the exhaust flow more axially. However, beyond a certain point, the added weight and drag of a longer bell outweigh the marginal gains in thrust.
