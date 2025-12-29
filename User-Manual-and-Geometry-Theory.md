@@ -70,12 +70,19 @@ Flow Separation Analysis: If this indicator fails, it is recommended to increase
 
 Efficiency: This provides a preliminary analytical estimate of the obtained nozzle efficiency.
 
+Note that each of these three returns is calculated independently. Thus, a geometry is considered good (in a preliminary sense) when it achieves a green (positive) visual return on all three factors.
+
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/c73137c2-8a63-43c6-9371-e9b07f1c94d7" width="100%">
+  <img src="
+<img width="492" height="250" alt="image" src="https://github.com/user-attachments/assets/bc203305-e938-482a-b267-960590da60aa" />" width="75%">
   <br>
 </p>
 
-Note that each of these three returns is calculated independently. Thus, a geometry is considered good (in a preliminary sense) when it achieves a green (positive) visual return on all three factors.
+After computing the geometry, it is advisable to conduct post-computation analyses, specifically focusing on Sensitivity Analysis and Flow Separation. A detailed explanation of how to perform these specific analyses within the software environment will be provided [here].
+
+Upon completion of these checks, your geometry is ready to be transferred to a CAD environment. This can be achieved through three primary methods: export via DXF (which is the most recommended option), export via CSV, or by manually drawing the profile using the calculated coordinates and angles.
+
+To export your curve, navigate through the top menu by selecting File, then Export Geometry, and finally choosing either the DXF or CSV format.
 
 ### How to NozzleCalc with Method of Characteristics Solver (MOC)
 
