@@ -461,6 +461,7 @@ To be implemented.
 The **Sensitivity Analysis** tab is a powerful optimization tool designed to help you balance nozzle physical dimensions against performance. In rocketry, a longer nozzle typically yields higher efficiency by directing the exhaust flow more axially. However, beyond a certain point, the added weight and drag of a longer bell outweigh the marginal gains in thrust.
 
 This module visualizes exactly where your design stands on this trade-off curve, allowing you to choose a length that maximizes performance without unnecessary mass.
+
 **`2. How to Use This Feature`**
 
 **`2.1. Define Base Geometry`**
@@ -474,7 +475,7 @@ Ensure you have already input your combustion chamber and throat parameters in t
 **`2.2.2. Y-Axis (Total Efficiency):`**
   Represents the estimated efficiency of the nozzle in converting potential energy into kinetic energy (thrust).
 
-**`2.2. Locate Your Design`**
+**`2.3. Locate Your Design`**
 
 - Look for the **Red Dot ("Current Design")**. This indicates your currently selected configuration.
   - **L:** Represents your current Length Percentage.
