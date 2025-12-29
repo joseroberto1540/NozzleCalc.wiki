@@ -87,7 +87,7 @@ To export your curve, navigate through the top menu by selecting File, then Expo
 > Note: This is the most laborious and difficult method, if you export the geometry in DXF, everything will be done automatically.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/97eac6c9-b892-4a5e-892c-50c799db5e84" width="75%">
+  <img src="https://github.com/user-attachments/assets/97eac6c9-b892-4a5e-892c-50c799db5e84" width="50%">
   <br>
 </p>
 
@@ -98,21 +98,21 @@ To export your curve, navigate through the top menu by selecting File, then Expo
 * **Arc Centers:** The subsequent points establish the geometry's curvature centers relative to the throat wall. The second point (Point 2) serves as the central point for the divergent section's arc; its vertical distance from Point 1 is calculated as $T_r \times 0.382 \times TRF$. Finally, the third point (Point 3) acts as the central point for the convergent section's arc; its vertical distance from Point 1 is defined as $T_r \times 1.5$.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/df95ee72-9b17-4330-b4aa-b1ea25a95abd" width="75%">
+  <img src="https://github.com/user-attachments/assets/df95ee72-9b17-4330-b4aa-b1ea25a95abd" width="50%">
   <br>
 </p>
 
 Create a _Center Point Arc_ joining Point 3 to Point 1. Define the geometry by applying the 'convergent angle' from NozzleCalc, oriented to the left of the Y-axis.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/5943244a-7635-4ff7-978f-db19acb25b51" width="75%">
+  <img src="https://github.com/user-attachments/assets/5943244a-7635-4ff7-978f-db19acb25b51" width="50%">
   <br>
 </p>
 
 Repeat the procedure by creating an arc connecting Point 2 to Point 1. Apply the angle $\theta_n$, orienting the curve to the right of the Y-axis.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/c0b0d187-5369-483b-b9a2-b1aa036d4d65" width="75%">
+  <img src="https://github.com/user-attachments/assets/c0b0d187-5369-483b-b9a2-b1aa036d4d65" width="50%">
   <br>
 </p>
 
@@ -120,7 +120,7 @@ Designate the endpoint of this last arc as Point 'N'. Next, create Point 'E' to 
 > Note: You can obtain these coordinates by hovering the cursor over the point on the 2D profile or by consulting the 'Technical Data' tab.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/09f12868-89bb-4638-9785-ca309a55076f" width="75%">
+  <img src="https://github.com/user-attachments/assets/09f12868-89bb-4638-9785-ca309a55076f" width="50%">
   <br>
 </p>
 
@@ -129,12 +129,23 @@ From Point N, draw a construction line extending to the right, with an inclinati
 Similarly, from Point E, draw a line extending to the left, with an inclination of $-\theta_e$ relative to the horizontal.
 
 <p align="center">
-  <img src="aqui" width="75%">
+  <img src="https://github.com/user-attachments/assets/4b2dc83e-7b07-44b4-9f70-602be441d036" width="50%">
   <br>
 </p>
 
+The intersection of these construction lines creates a unique meeting point. This intersection defines the Control Point Q, which governs the curvature of the spline.
+
 <p align="center">
-  <img src="aqui" width="75%">
+  <img src="https://github.com/user-attachments/assets/2793a628-96c2-49c6-a768-6f4de5f5c5bc" width="50%">
+  <br>
+</p>
+
+To finalize, select the 'Control Point Spline' tool. The standard procedure for most CAD software is sequential: click first on Point N (start), then on Point Q (curvature control), and finish by clicking on Point E (end).
+
+_Voilà_! You have successfully drawn a parameterized Bell Nozzle profile. The internal geometry is complete; you just need to draw the body of the rest of your nozzle and rotate the profile around the x-axis.
+
+<p align="center">
+  <img src="aqui" width="50%">
   <br>
 </p>
 
