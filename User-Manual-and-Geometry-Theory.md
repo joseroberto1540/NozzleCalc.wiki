@@ -83,6 +83,30 @@ Upon completion of these checks, your geometry is ready to be transferred to a C
 
 To export your curve, navigate through the top menu by selecting File, then Export Geometry, and finally choosing either the DXF or CSV format.
 
+**How do I draw the manually generated geometry?**
+`Note: This is the most laborious and difficult method, if you export the geometry in DXF, everything will be done automatically.`
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/97eac6c9-b892-4a5e-892c-50c799db5e84" width="75%">
+  <br>
+</p>
+
+*** Initial Setup:** To generate your geometry manually, the step-by-step process is straightforward. Begin by fixing two construction lines on the X and Y axes of your CAD software. For convenience and to ensure correspondence with NozzleCalc, the geometric center of the throat must be defined as the origin (0,0).
+
+* **Vertical Definition:** Next, you will draw three specific points that will be superimposed on the Y-axis line, meaning their corresponding X-coordinates will be 0. Working from bottom to top, these points define the critical radial dimensions. The first point (Point 1), which is closest to the X-axis, represents the throat wall; its distance from the origin corresponds exactly to the Throat Radius ($T_r$).
+
+* **Arc Centers:** The subsequent points establish the geometry's curvature centers relative to the throat wall. The second point (Point 2) serves as the central point for the divergent section's arc; its vertical distance from Point 1 is calculated as $T_r \times 0.382 \times TRF$. Finally, the third point (Point 3) acts as the central point for the convergent section's arc; its vertical distance from Point 1 is defined as $T_r \times 1.5$.
+
+<p align="center">
+  <img src="aqui" width="75%">
+  <br>
+</p>
+
+<p align="center">
+  <img src="aqui" width="75%">
+  <br>
+</p>
+
 ### How to NozzleCalc with Method of Characteristics Solver (MOC)
 
 To be implemented.
