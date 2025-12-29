@@ -11,8 +11,8 @@
   - [Theory - Adapted Rao Method Solver (Rao)](#theory---adapted-rao-method-solver-rao)
   - [Theory - Method of Characteristics Solver (MOC)](#theory---method-of-characteristics-solver-moc)
 - [Post-Computation Analyses](#post-computation-analyses)
-  - [Sensitivity Analysis](#)
-  - [Flow Separation Analysis (Schmucker Criterion)](#)
+  - [Sensitivity Analysis](#sensitivity-analysis)
+  - [Flow Separation Analysis (Schmucker Criterion)](##flow-separation-analysis-schmucker-criterion)
 
 ***
 
