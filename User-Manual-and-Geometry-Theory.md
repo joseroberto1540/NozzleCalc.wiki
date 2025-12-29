@@ -84,7 +84,7 @@ Upon completion of these checks, your geometry is ready to be transferred to a C
 To export your curve, navigate through the top menu by selecting File, then Export Geometry, and finally choosing either the DXF or CSV format.
 
 **How do I draw the manually generated geometry?**
-`Note: This is the most laborious and difficult method, if you export the geometry in DXF, everything will be done automatically.`
+> Note: This is the most laborious and difficult method, if you export the geometry in DXF, everything will be done automatically.
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/97eac6c9-b892-4a5e-892c-50c799db5e84" width="75%">
@@ -96,6 +96,37 @@ To export your curve, navigate through the top menu by selecting File, then Expo
 * **Vertical Definition:** Next, you will draw three specific points that will be superimposed on the Y-axis line, meaning their corresponding X-coordinates will be 0. Working from bottom to top, these points define the critical radial dimensions. The first point (Point 1), which is closest to the X-axis, represents the throat wall; its distance from the origin corresponds exactly to the Throat Radius ($T_r$).
 
 * **Arc Centers:** The subsequent points establish the geometry's curvature centers relative to the throat wall. The second point (Point 2) serves as the central point for the divergent section's arc; its vertical distance from Point 1 is calculated as $T_r \times 0.382 \times TRF$. Finally, the third point (Point 3) acts as the central point for the convergent section's arc; its vertical distance from Point 1 is defined as $T_r \times 1.5$.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/df95ee72-9b17-4330-b4aa-b1ea25a95abd" width="75%">
+  <br>
+</p>
+
+Create a _Center Point Arc_ joining Point 3 to Point 1. Define the geometry by applying the 'convergent angle' from NozzleCalc, oriented to the left of the Y-axis.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/5943244a-7635-4ff7-978f-db19acb25b51" width="75%">
+  <br>
+</p>
+
+Repeat the procedure by creating an arc connecting Point 2 to Point 1. Apply the angle $\theta_n$, orienting the curve to the right of the Y-axis.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/c0b0d187-5369-483b-b9a2-b1aa036d4d65" width="75%">
+  <br>
+</p>
+
+Designate the endpoint of this last arc as Point 'N'. Next, create Point 'E' to represent the nozzle exit radius. Position Point 'E' at the $(X, Y)$ coordinates indicated in the NozzleCalc interface.
+> Note: You can obtain these coordinates by hovering the cursor over the point on the 2D profile or by consulting the 'Technical Data' tab.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/09f12868-89bb-4638-9785-ca309a55076f" width="75%">
+  <br>
+</p>
+
+From Point N, draw a construction line extending to the right, with an inclination of $\theta_n$ relative to the horizontal.
+
+Similarly, from Point E, draw a line extending to the left, with an inclination of $-\theta_e$ relative to the horizontal.
 
 <p align="center">
   <img src="aqui" width="75%">
