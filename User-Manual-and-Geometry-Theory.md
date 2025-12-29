@@ -512,10 +512,11 @@ The sensitivity analysis is performed by iterating the nozzle geometry through v
 
 The plotted **Total Efficiency** is primarily a function of the Momentum Efficiency, derived from the average exit angle relative to the rocket's axis.
 
-\[
+$$
+\text{Eq. 20:}\qquad
 \eta_{total} \approx \frac{1 + \cos(\theta_{exit})}{2}
-\quad \text{(Simplified approximation for context)}
-\]
+$$
+
 
 > **Note:** The industry standard for an optimal trade-off is typically found between **80% and 85% length**, where the nozzle achieves roughly the same efficiency as a 15° cone but with significantly less length and weight.
 
