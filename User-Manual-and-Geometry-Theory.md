@@ -35,7 +35,7 @@ Below is a brief technical overview of each solver to assist in your selection:
 
 ### How to NozzleCalc with Adapted Rao Method Solver (Rao)
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/b557e9f2-a9fd-421f-842f-5ee3f82961ae" width="50%">
+  <img src="https://github.com/user-attachments/assets/b557e9f2-a9fd-421f-842f-5ee3f82961ae" width="100%">
   <br>
 </p>
 
