@@ -496,7 +496,7 @@ Observe the **Green Curve (Efficiency Curve)**. You will notice that the curve r
 The sensitivity analysis is performed by iterating the nozzle geometry through various truncation percentages of a standard Rao Bell Nozzle (Parabolic Approximation).
 
 - **Reference Definition:**  
-  The software first calculates the length of an equivalent 15° conical nozzle with the same expansion ratio. This serves as the 100% length reference (\( L_{100} \)).
+  The software first calculates the length of an equivalent 15° (or your selected divergence angle) conical nozzle with the same expansion ratio. This serves as the 100% length reference (\( L_{100} \)).
 
 - **Iterative Solving:**  
   NozzleCalc generates virtual profiles at different fractions of this length (e.g., \( 60\%, 70\%, \dots, 100\% \)).
@@ -513,12 +513,12 @@ The sensitivity analysis is performed by iterating the nozzle geometry through v
 The plotted **Total Efficiency** is primarily a function of the Momentum Efficiency, derived from the average exit angle relative to the rocket's axis.
 
 $$
-\text{Eq. 20:}\qquad
+\text{Eq. 19:}\qquad
 \eta_{total} \approx \frac{1 + \cos(\theta_{exit})}{2}
 $$
 
 
-> **Note:** The industry standard for an optimal trade-off is typically found between **80% and 85% length**, where the nozzle achieves roughly the same efficiency as a 15° cone but with significantly less length and weight.
+> **Note:** The industry standard for an optimal trade-off is typically found between **80% and 85% length**, where the nozzle achieves roughly the same efficiency as a 15° (or your selected divergence angle) cone but with significantly less length and weight.
 
 
 
