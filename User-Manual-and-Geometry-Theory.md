@@ -39,6 +39,24 @@ Below is a brief technical overview of each solver to assist in your selection:
   <br>
 </p>
 
+**Throat Radius:** This value is obtained from the conceptual design phase and must be defined by the user. It corresponds to the critical dimension of the nozzle and must strictly match the value considered during the ballistic analysis performed in software such as OpenMotor or BurnSim.
+
+**Specific Heat Ratio ($C_p/C_v$):** The corresponding value is automatically populated when the user selects a propellant from the preset list. However, if the user encounters discrepancies or has obtained a different value experimentally, they may select "Propellant Preset: Other" to manually input a custom $k$ value.
+
+**Chamber Pressure:** This parameter must be input based on the results obtained through the user's prior ballistic analyses and simulations to accurately reflect the stagnation pressure within the combustion chamber.
+
+**Exhaust Pressure:** This is selected and defined by the user to set the target pressure for gas exhaustion. Users must be attentive to the fact that while lower pressures increase the expansion ratio, they significantly increase the nozzle length; therefore, mass and machinability analyses should be conducted to decide on the optimal exhaustion point. Through empirical testing, good results have been observed using a value of 1.5 atm.
+
+**Divergent Angle:** Representing the divergence angle of the reference conical nozzle, users are advised to maintain values close to 15º, which is the standard upon which the theory is modeled. Small variations in this angle may result in better geometries, so testing iterations is advisable.
+
+**Convergent Angle:** This is the convergence angle of the reference conical nozzle, where users are advised to maintain values close to 45º, a well-consolidated standard value. As with the divergent angle, small variations here can result in improved geometries, and iterative testing is recommended.
+
+**Equivalent Length:** This defines the nozzle length relative to the reference conical nozzle and is set according to user preference. It is noted that significantly reducing this value tends to yield inconsistent results, so it is extremely advisable to use values close to 0.8 or higher. In empirical tests, a factor of 0.8 has resulted in excellent performance with considerable mass reduction and improved machinability. The software includes a Sensitivity Analysis tab to evaluate how other length values might optimize efficiency, though a CFD simulation is recommended for a reliable efficiency analysis.
+
+**Throat Rounding Factor:** This is a rounding factor used to alter the arc immediately downstream of the nozzle throat. It is observed that values close to 2.0 are recommended, as low values or those approaching 1.0 tend to generate abrupt geometric changes for the fluid, which can result in flow displacement.
+
+**Post-Computation Analysis:** The software performs a rapid check for discontinuities and fluid detachment using the Schmucker criterion immediately after geometry generation. However, to obtain a truly reliable analysis of flow separation and performance verification, a dedicated CFD simulation is strongly recommended.
+
 ### How to NozzleCalc with Method of Characteristics Solver (MOC)
 
 To be implemented.
