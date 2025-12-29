@@ -144,10 +144,7 @@ To finalize, select the 'Control Point Spline' tool. The standard procedure for 
 
 _Voilà_! You have successfully drawn a parameterized Bell Nozzle profile. The internal geometry is complete; you just need to draw the body of the rest of your nozzle and rotate the profile around the x-axis.
 
-<p align="center">
-  <img src="aqui" width="50%">
-  <br>
-</p>
+> Note: This is the manual construction method. NozzleCalc automates this entire process, allowing for direct DXF geometry export. This workflow is recommended only if you wish to parameterize your CAD drawing natively using the initial dimensions or to understand the geometry behind the construction method.
 
 ### How to NozzleCalc with Method of Characteristics Solver (MOC)
 
