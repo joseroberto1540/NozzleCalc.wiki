@@ -69,7 +69,7 @@ Below the graph, you will observe three preliminary status indicators regarding 
 
 * **Calculation Convergence:** This indicates whether your geometry has followed the expected standards. If this fails, it is recommended to verify the inputs related to the Divergent Angle and Equivalent Length. Attention: a failure here does not correspond to a software calculation error, but rather a mathematical deviation from the solver theory used; therefore, it is advisable to review and adjust your inputs.
 
-* **Flow Separation Analysis:** If this indicator fails, it is recommended to increase the Throat Rounding Factor (TRF). Further explanations will be provided [here](#post-computation-analyses).
+* **Flow Separation Analysis:** If this indicator fails, it is recommended to increase the Throat Rounding Factor (TRF). Further explanations will be provided [here](#flow-separation-analysis-schmucker-criterion).
 
 * **Efficiency:** This provides a preliminary analytical estimate of the obtained nozzle efficiency.
 
