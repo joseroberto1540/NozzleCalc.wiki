@@ -452,7 +452,7 @@ To be implemented.
 ### Sensitivity Analysis
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/e0d173d0-e40d-47c8-80d8-e665175b83c4" width="50%">
+  <img src="https://github.com/user-attachments/assets/e0d173d0-e40d-47c8-80d8-e665175b83c4" width="75%">
   <br>
 </p>
 
