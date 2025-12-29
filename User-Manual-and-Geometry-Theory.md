@@ -69,7 +69,7 @@ Below the graph, you will observe three preliminary status indicators regarding 
 
 * **Calculation Convergence:** This indicates whether your geometry has followed the expected standards. If this fails, it is recommended to verify the inputs related to the Divergent Angle and Equivalent Length. Attention: a failure here does not correspond to a software calculation error, but rather a mathematical deviation from the solver theory used; therefore, it is advisable to review and adjust your inputs.
 
-* **Flow Separation Analysis:** If this indicator fails, it is recommended to increase the Throat Rounding Factor (TRF). Further explanations will be provided [here].
+* **Flow Separation Analysis:** If this indicator fails, it is recommended to increase the Throat Rounding Factor (TRF). Further explanations will be provided [here](#post-computation-analyses).
 
 * **Efficiency:** This provides a preliminary analytical estimate of the obtained nozzle efficiency.
 
@@ -80,7 +80,7 @@ Note that each of these three returns is calculated independently. Thus, a geome
   <br>
 </p>
 
-After computing the geometry, it is advisable to conduct post-computation analyses, specifically focusing on Sensitivity Analysis and Flow Separation. A detailed explanation of how to perform these specific analyses within the software environment will be provided [here].
+After computing the geometry, it is advisable to conduct post-computation analyses, specifically focusing on Sensitivity Analysis and Flow Separation. A detailed explanation of how to perform these specific analyses within the software environment will be provided [here](#post-computation-analyses).
 
 Upon completion of these checks, your geometry is ready to be transferred to a CAD environment. This can be achieved through three primary methods: export via DXF (which is the most recommended option), export via CSV, or by manually drawing the profile using the calculated coordinates and angles.
 
