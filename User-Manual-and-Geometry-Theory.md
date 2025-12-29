@@ -83,7 +83,7 @@ Upon completion of these checks, your geometry is ready to be transferred to a C
 
 To export your curve, navigate through the top menu by selecting File, then Export Geometry, and finally choosing either the DXF or CSV format.
 
-`**How do I draw the manually generated geometry?**`
+`**`How do I draw the manually generated geometry?`**
 
 > Note: This is the most laborious and difficult method, if you export the geometry in DXF, everything will be done automatically.
 
