@@ -443,11 +443,81 @@ $$
 
 These analytical procedures are encapsulated within the NozzleCalc backend function `calculaPontos`. Once the coordinates of points **N**, **E**, and **Q** are resolved, the nozzle geometry becomes fully constrained and ready for spline generation.
 
-
-
 ### Theory - Method of Characteristics Solver (MOC)
 
 To be implemented.
+
+## Post-Computation Analyses
+
+### Sensitivity Analysis
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/e0d173d0-e40d-47c8-80d8-e665175b83c4" width="50%">
+  <br>
+</p>
+
+**`1. Overview`**
+
+The **Sensitivity Analysis** tab is a powerful optimization tool designed to help you balance nozzle physical dimensions against performance. In rocketry, a longer nozzle typically yields higher efficiency by directing the exhaust flow more axially. However, beyond a certain point, the added weight and drag of a longer bell outweigh the marginal gains in thrust.
+
+This module visualizes exactly where your design stands on this trade-off curve, allowing you to choose a length that maximizes performance without unnecessary mass.
+**`2. How to Use This Feature`**
+
+**`2.1. Define Base Geometry`**
+Ensure you have already input your combustion chamber and throat parameters in the main design tab. NozzleCalc uses these as the baseline for the analysis.
+
+**`2.2. Analyze the Graph`**
+
+**`2.2.1. X-Axis (Length Percentage):`**
+  Represents the nozzle length relative to a standard 15° conical nozzle (or a 100% theoretical Rao bell). A value of 80% means the nozzle is 80% the length of the theoretical maximum, which is a standard industry target for bell nozzles.
+
+**`2.2.2. Y-Axis (Total Efficiency):`**
+  Represents the estimated efficiency of the nozzle in converting potential energy into kinetic energy (thrust).
+
+**`2.2. Locate Your Design`**
+
+- Look for the **Red Dot ("Current Design")**. This indicates your currently selected configuration.
+  - **L:** Represents your current Length Percentage.
+  - **Eff:** Represents the calculated Efficiency for that length.
+
+**`3. Optimize`**
+
+Observe the **Green Curve (Efficiency Curve)**. You will notice that the curve rises steeply at first and then flattens out (diminishing returns).
+
+**Recommendation:**
+- If your red dot is on the steep part of the slope, increasing length will yield significant thrust gains.
+- If your dot is on the flat plateau (right side), you can likely shorten the nozzle (reducing weight) with negligible loss in thrust.
+
+**`4. Technical Note: How It Is Calculated`**
+
+**`4.1. The Calculation Method`**
+
+The sensitivity analysis is performed by iterating the nozzle geometry through various truncation percentages of a standard Rao Bell Nozzle (Parabolic Approximation).
+
+- **Reference Definition:**  
+  The software first calculates the length of an equivalent 15° conical nozzle with the same expansion ratio. This serves as the 100% length reference (\( L_{100} \)).
+
+- **Iterative Solving:**  
+  NozzleCalc generates virtual profiles at different fractions of this length (e.g., \( 60\%, 70\%, \dots, 100\% \)).
+
+- **Efficiency Factors:**  
+  For each length fraction, the software calculates the Divergence Efficiency (\( \eta_{div} \)).
+
+  As the nozzle gets shorter (for a fixed expansion ratio), the wall angles near the exit become steeper. This increases the non-axial flow component (divergence loss), reducing the thrust coefficient (\( C_f \)).
+
+  Conversely, a longer nozzle straightens the flow (improving \( \eta_{div} \)) but introduces more surface area, which can slightly increase boundary layer friction (though in this specific chart, the primary driver is usually geometric divergence).
+
+**`4.2. Result`**
+
+The plotted **Total Efficiency** is primarily a function of the Momentum Efficiency, derived from the average exit angle relative to the rocket's axis.
+
+\[
+\eta_{total} \approx \frac{1 + \cos(\theta_{exit})}{2}
+\quad \text{(Simplified approximation for context)}
+\]
+
+> **Note:** The industry standard for an optimal trade-off is typically found between **80% and 85% length**, where the nozzle achieves roughly the same efficiency as a 15° cone but with significantly less length and weight.
+
 
 
 
