@@ -34,6 +34,10 @@ Below is a brief technical overview of each solver to assist in your selection:
 * **Result:** A theoretically "perfect" expansion contour for an inviscid fluid, providing the exact coordinates required for shock-free flow within the nozzle core.
 
 ### How to NozzleCalc with Adapted Rao Method Solver (Rao)
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/b557e9f2-a9fd-421f-842f-5ee3f82961ae" width="50%">
+  <br>
+</p>
 
 ### How to NozzleCalc with Method of Characteristics Solver (MOC)
 
