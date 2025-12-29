@@ -83,7 +83,8 @@ Upon completion of these checks, your geometry is ready to be transferred to a C
 
 To export your curve, navigate through the top menu by selecting File, then Export Geometry, and finally choosing either the DXF or CSV format.
 
-**How do I draw the manually generated geometry?**
+`**How do I draw the manually generated geometry?**`
+
 > Note: This is the most laborious and difficult method, if you export the geometry in DXF, everything will be done automatically.
 
 <p align="center">
@@ -91,7 +92,7 @@ To export your curve, navigate through the top menu by selecting File, then Expo
   <br>
 </p>
 
-* ** Initial Setup:** To generate your geometry manually, the step-by-step process is straightforward. Begin by fixing two construction lines on the X and Y axes of your CAD software. For convenience and to ensure correspondence with NozzleCalc, the geometric center of the throat must be defined as the origin (0,0).
+* **Initial Setup:** To generate your geometry manually, the step-by-step process is straightforward. Begin by fixing two construction lines on the X and Y axes of your CAD software. For convenience and to ensure correspondence with NozzleCalc, the geometric center of the throat must be defined as the origin (0,0).
 
 * **Vertical Definition:** Next, you will draw three specific points that will be superimposed on the Y-axis line, meaning their corresponding X-coordinates will be 0. Working from bottom to top, these points define the critical radial dimensions. The first point (Point 1), which is closest to the X-axis, represents the throat wall; its distance from the origin corresponds exactly to the Throat Radius ($T_r$).
 
