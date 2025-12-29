@@ -447,6 +447,8 @@ These analytical procedures are encapsulated within the NozzleCalc backend funct
 
 To be implemented.
 
+---
+
 ## Post-Computation Analyses
 
 ### Sensitivity Analysis
@@ -521,6 +523,90 @@ $$
 
 
 > **Note:** The industry standard for an optimal trade-off is typically found between **80% and 85% length**, where the nozzle achieves roughly the same efficiency as a 15° (or your selected divergence angle) cone but with significantly less length and weight.
+
+---
+
+### Flow Separation Analysis (Schmucker Criterion)
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/819971f5-404b-46f6-83a2-bfbfb3e7f2aa" width="75%">
+  <br>
+</p>
+
+> **Disclaimer:**  
+> This module performs a **Quasi-1D analytical estimation**. While Schmucker's criterion is the industry standard for preliminary sizing, it assumes ideal gas behavior and simplified geometry. Final verification via **3D CFD (Computational Fluid Dynamics)** is strongly recommended to account for complex viscous effects and thermal boundary layers.
+
+**`1. Overview`**
+
+The **Flow Separation** tab serves as a critical stability check for your nozzle design. It predicts if and where the supersonic exhaust gas will detach from the nozzle walls due to over-expansion.
+
+Flow separation creates a chaotic environment inside the nozzle, potentially causing dangerous side-loads, mechanical vibrations, and structural failure. This tool visualizes the pressure battle between the expanding gas and the external atmosphere.
+
+
+**`2. How to Use This Feature`**
+
+**`2.1. Define Ambient Condition`**  
+In the input field, enter the expected atmospheric pressure for the flight altitude (e.g., 101325 Pa for Sea Level). The software automatically converts units if you select atm, psi, or MPa.
+
+**`2.2. Run Analysis`**  
+Click **"🔄 Update Plot"**.
+
+**`2.3. Read the Graph`**
+
+- **Blue Line (Wall Pressure):**  
+  The static pressure of the gas pushing against the nozzle wall.
+
+- **Red Dashed Line (Separation Limit):**  
+  The critical pressure threshold calculated via the Schmucker Criterion.
+
+- **Gray Dotted Line:**  
+  The ambient pressure.
+
+**`2.4. Interpret the Result`**
+
+- **Stable Flow:**  
+  The Blue line stays above the Red line for the entire nozzle length.
+
+- **Separation Detected:**  
+  The Blue line crosses under the Red line. An **"X"** marker will appear at the exact coordinate where separation begins.
+
+**`3. Technical Note: Calculation Methodology`**
+
+The analysis is performed numerically along the discretized length of the nozzle. It is not a single-point calculation, but a continuous evaluation of the flow regime.
+
+**`3.1. Discretization & Isentropic Expansion`**
+
+The software generates a high-resolution array of points representing the nozzle axis (\( x \)). For each point \( x_i \), the solver calculates the local area ratio \( A/A^* \), solves for the local Mach number (\( M_i \)), and derives the Wall Pressure (\( P_{wall} \)) using isentropic flow relations.
+
+**`3.2. Numerical Schmucker Limit`**
+
+Parallel to the pressure calculation, the software computes the Schmucker Stability Limit for every single point along the nozzle. Instead of a constant value, this limit changes dynamically based on the local Mach number.
+
+For each index \( i \) along the nozzle length:
+
+$$
+\text{Eq. 20:}\qquad
+P_{limit}[i] = P_{ambient} \times \left( 1.88 \cdot M[i] - 1 \right)^{-0.64}
+$$
+
+This generates a *critical pressure curve* (the red dashed line) specific to your nozzle's geometry and the chosen altitude.
+
+**`3.3. Intersection Search (Discontinuity Analysis)`**
+
+To find the separation point, the algorithm performs a numerical intersection search. It iterates through the pressure arrays scanning for the condition where the internal energy of the flow is no longer sufficient to maintain wall attachment:
+
+$$
+\text{Eq. 20:}\qquad
+P_{wall}[i] \le P_{limit}[i]
+$$
+
+**Logic:**
+- The code scans from the throat (\( x = 0 \)) towards the exit.
+- **The Crossing Point:** The first index \( i \) where this condition is met is flagged as the **Separation Point**.
+- **Physical Meaning:** This geometric location represents the formation of a shock wave or boundary layer detachment. The portion of the nozzle after this point essentially becomes *dead weight*, producing drag instead of thrust.
+
+> **Disclaimer:**  
+> This module performs a **Quasi-1D analytical estimation**. While Schmucker's criterion is the industry standard for preliminary sizing, it assumes ideal gas behavior and simplified geometry. Final verification via **3D CFD (Computational Fluid Dynamics)** is strongly recommended to account for complex viscous effects and thermal boundary layers.
 
 
 
