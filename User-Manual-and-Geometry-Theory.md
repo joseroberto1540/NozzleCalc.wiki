@@ -64,11 +64,11 @@ Now, simply hit the compute button, and your geometry will be generated immediat
 
 Below the graph, you will observe three preliminary status indicators regarding your geometry:
 
-Calculation Convergence: This indicates whether your geometry has followed the expected standards. If this fails, it is recommended to verify the inputs related to the Divergent Angle and Equivalent Length. Attention: a failure here does not correspond to a software calculation error, but rather a mathematical deviation from the solver theory used; therefore, it is advisable to review and adjust your inputs.
+* **Calculation Convergence:** This indicates whether your geometry has followed the expected standards. If this fails, it is recommended to verify the inputs related to the Divergent Angle and Equivalent Length. Attention: a failure here does not correspond to a software calculation error, but rather a mathematical deviation from the solver theory used; therefore, it is advisable to review and adjust your inputs.
 
-Flow Separation Analysis: If this indicator fails, it is recommended to increase the Throat Rounding Factor (TRF). Further explanations will be provided [here].
+* **Flow Separation Analysis:** If this indicator fails, it is recommended to increase the Throat Rounding Factor (TRF). Further explanations will be provided [here].
 
-Efficiency: This provides a preliminary analytical estimate of the obtained nozzle efficiency.
+* **Efficiency:** This provides a preliminary analytical estimate of the obtained nozzle efficiency.
 
 Note that each of these three returns is calculated independently. Thus, a geometry is considered good (in a preliminary sense) when it achieves a green (positive) visual return on all three factors.
 
